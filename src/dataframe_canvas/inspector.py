@@ -3,6 +3,7 @@ from narwhals.exceptions import DuplicateError
 
 import pandas as pd
 import pyarrow as pa
+import polars as pl
 
 SUPPORTED_LIBRARIES = {'pandas', 'polars', 'pyarrow'}
 
@@ -24,8 +25,7 @@ def inspect_namespace(namespace: dict) -> list:
                 library = 'pandas'
                 snapshots[object_id] = _create_snapshot(name, value.shape, library)
 
-                for column, dtype in value.dtypes.items():
-                    snapshots[object_id]['columns'].append((column, str(dtype)))
+                snapshots[object_id]['columns'] = _extract_columns(value, library)
 
                 preview = value.head(10)
 
@@ -38,8 +38,7 @@ def inspect_namespace(namespace: dict) -> list:
                 library = 'pyarrow'
                 snapshots[object_id] = _create_snapshot(name, value.shape, library)
 
-                for field in value.schema:
-                    snapshots[object_id]['columns'].append((field.name, str(field.type)))
+                snapshots[object_id]['columns'] = _extract_columns(value, library)
 
                 preview = value.slice(length=10)
 
@@ -63,8 +62,7 @@ def inspect_namespace(namespace: dict) -> list:
 
         snapshots[object_id] = _create_snapshot(name, wrapper.shape, library)
 
-        for column, dtype in wrapper.schema.items():
-            snapshots[object_id]['columns'].append((column, str(dtype)))
+        snapshots[object_id]['columns'] = _extract_columns(value, library)
 
         preview = wrapper.head(10)
 
@@ -88,3 +86,14 @@ def _create_snapshot(name: str, shape: tuple, library: str) -> dict:
         'index': None,
         'library': library
     }
+
+
+def _extract_columns(value: pd.DataFrame | pl.DataFrame | pa.Table, library: str) -> list:
+    if library in {'pandas', 'polars'}:
+        columns = value.columns
+        dtypes = value.dtypes
+    else:
+        columns = value.column_names
+        dtypes = value.schema.types
+
+    return [(column, str(dtype)) for column, dtype in zip(columns, dtypes)]

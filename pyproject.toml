@@ -9,7 +9,8 @@ dependencies = [
     'pandas',
     'narwhals',
     'ipython',
-    'pyarrow'
+    'pyarrow',
+    'polars'
 ]
 
 [project.optional-dependencies]
