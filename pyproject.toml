@@ -8,5 +8,9 @@ version = '0.1.0'
 dependencies = [
     'pandas',
     'narwhals',
-    'ipython'
+    'ipython',
+    'pyarrow'
 ]
+
+[project.optional-dependencies]
+dev = ['pytest']
