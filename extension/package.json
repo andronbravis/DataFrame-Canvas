@@ -1,0 +1,29 @@
+{
+    "name": "dataframe-canvas",
+    "displayName": "DataFrame Canvas",
+    "version": "0.1.0",
+    "private": true,
+    "engines": {
+        "vscode": "^1.105.0"
+    },
+    "activationEvents": ["onNotebook:jupyter-notebook"],
+    "extensionDependencies": ["ms-toolsai.jupyter"],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "dataframeCanvas.inspectActiveNotebook",
+                "category": "DataFrame Canvas",
+                "title": "Inspect Active Notebook"
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc"
+    },
+    "devDependencies": {
+        "@types/vscode": "1.105.0",
+        "@vscode/jupyter-extension": "1.1.0",
+        "typescript": "5.9.3"
+    }
+}
