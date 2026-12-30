@@ -5,13 +5,16 @@ import pandas as pd
 import pyarrow as pa
 import polars as pl
 
-SUPPORTED_LIBRARIES = {'pandas', 'polars', 'pyarrow'}
+SUPPORTED_TYPES = (pd.DataFrame, pl.DataFrame, pa.Table)
 
 
 def inspect_namespace(namespace: dict) -> list:
     snapshots = dict()
 
     for name, value in namespace.items():
+        if not isinstance(value, SUPPORTED_TYPES):
+            continue
+
         object_id = id(value)
 
         if object_id in snapshots:
@@ -19,7 +22,7 @@ def inspect_namespace(namespace: dict) -> list:
             continue
 
         try:
-            wrapper = nw.from_native(value, eager_only=True, pass_through=True)
+            wrapper = nw.from_native(value, eager_only=True)
         except DuplicateError:
             if isinstance(value, pd.DataFrame):
                 library = 'pandas'
@@ -56,9 +59,6 @@ def inspect_namespace(namespace: dict) -> list:
             continue
 
         library = wrapper.implementation.value
-
-        if library not in SUPPORTED_LIBRARIES:
-            continue
 
         snapshots[object_id] = _create_snapshot(name, wrapper.shape, library)
 
