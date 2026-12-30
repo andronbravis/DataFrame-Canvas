@@ -1,0 +1,3 @@
+import pytest
+
+from dataframe_canvas.inspector import inspect_namespace

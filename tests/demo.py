@@ -1,7 +1,5 @@
 import pandas as pd
-from inspector import inspect_namespace
-
-
+from dataframe_canvas.inspector import inspect_namespace
 mock_list = ['john', 'alice', 'fred']
 count = 3
 random_var = 'abcdefg'
@@ -26,9 +24,9 @@ preview_test = pd.DataFrame({
     "score": [85, 72, 91, 64, 88, 79, 95, 81, 76, 90, 83, 87],
 })
 
-result = inspect_namespace(globals().copy())
 
 test_df = pd.DataFrame()
+
 
 def scope_test():
     test_df2 = pd.DataFrame()
